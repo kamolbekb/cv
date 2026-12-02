@@ -1,0 +1,730 @@
+/* ==========================================================================
+   Kamol Shermatov — jarocki.me-inspired Monochrome Kinetic CV
+   Obsidian canvas · Pixel display + JetBrains Mono · 3D Isometric Cubes
+   Inverted index rows · Ambient telemetry · EN/RU/UZ · Print-ready PDF
+   ========================================================================== */
+
+:root {
+  --bg: #0c0c0c;
+  --ink: #ebebea;
+  --body: #9e9e99;
+  --muted: #5c5c58;
+  --hairline: rgba(235, 235, 234, 0.09);
+  --surface: #131313;
+  --font-display: "IBM Plex Mono", "JetBrains Mono", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.display {
+  font-family: var(--font-display);
+}
+
+.hidden {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==================== Ambient Full-Viewport Background ==================== */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ==================== Centered Single-Column Page (672px) ==================== */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 56px 20px 84px;
+}
+
+/* ==================== Header ==================== */
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.site-title {
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.nav-link,
+.faint-link,
+.faint-btn,
+.lang-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.14s ease;
+  text-transform: lowercase;
+}
+
+.nav-link:hover,
+.faint-link:hover,
+.faint-btn:hover,
+.lang-btn:hover,
+.nav-link.active,
+.lang-btn.active {
+  color: var(--ink);
+}
+
+.lang-btn.active,
+.nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.nav-sep {
+  color: rgba(234, 234, 230, 0.22);
+  user-select: none;
+}
+
+.lang-inline {
+  display: inline-flex;
+  gap: 9px;
+}
+
+/* ==================== Download PDF Button & Language Dropdown ==================== */
+.pdf-menu-wrap {
+  position: relative;
+}
+
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: lowercase;
+  color: var(--bg);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: opacity 0.14s ease;
+}
+
+.pdf-btn:hover {
+  opacity: 0.85;
+}
+
+.pdf-btn .caret {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.pdf-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 170px;
+  background: #111111;
+  border: 1px solid rgba(235, 235, 234, 0.18);
+  padding: 4px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.pdf-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--body);
+  text-decoration: none;
+  transition: background 0.08s ease, color 0.08s ease;
+}
+
+.pdf-option:hover,
+.pdf-option:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+  outline: none;
+}
+
+.pdf-option.current-lang {
+  color: var(--ink);
+}
+
+.pdf-option.current-lang:hover {
+  color: var(--bg);
+}
+
+.pdf-tag {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* ==================== Intro & Live Clock ==================== */
+.intro {
+  margin-top: 30px;
+}
+
+.intro-copy {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--body);
+  font-size: 13.5px;
+  line-height: 1.75;
+  text-transform: lowercase;
+}
+
+.intro-copy strong,
+.intro-copy a {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.intro-copy a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(235, 235, 234, 0.35);
+}
+
+.intro-copy a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.clock-row {
+  margin-top: 26px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.clock-digits {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.clock-city,
+.clock-sep {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: lowercase;
+}
+
+/* ==================== Sections & Plate Headers ==================== */
+.block {
+  margin-top: 48px;
+}
+
+.plate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.plate {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: lowercase;
+}
+
+/* ==================== 3D Isometric Contribution Canvas ==================== */
+.iso-wrap {
+  position: relative;
+  width: 100%;
+  margin: 6px 0 8px;
+}
+
+#iso-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+
+.iso-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  z-index: 5;
+  transform: translate(-50%, -120%);
+}
+
+.iso-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 6px;
+}
+
+.iso-stat {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.iso-tabs {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.iso-tab {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  text-transform: lowercase;
+  transition: color 0.14s ease;
+}
+
+.iso-tab:hover {
+  color: var(--ink);
+}
+
+.iso-tab.active {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+/* ==================== Inverted Terminal Index Rows ==================== */
+.index-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.index-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 136px) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  color: var(--body);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.08s ease, color 0.08s ease;
+}
+
+.index-row-btn {
+  width: calc(100% + 16px);
+}
+
+.index-row .row-main {
+  color: var(--ink);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.index-row .row-mid {
+  color: var(--body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.index-row .row-end {
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: right;
+  font-size: 12px;
+}
+
+.index-row:hover,
+.index-row:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+  outline: none;
+}
+
+.index-row:hover .row-main,
+.index-row:hover .row-mid,
+.index-row:hover .row-end,
+.index-row:focus-visible .row-main,
+.index-row:focus-visible .row-mid,
+.index-row:focus-visible .row-end {
+  color: var(--bg);
+}
+
+/* Expandable Work Details (Borderless Editorial) */
+.exp-details {
+  padding: 6px 8px 16px 14px;
+  border-left: 1px solid var(--hairline);
+  margin: 4px 0 12px 2px;
+}
+
+.exp-details.collapsed {
+  display: none;
+}
+
+.proj-block {
+  margin-bottom: 14px;
+}
+
+.proj-block:last-child {
+  margin-bottom: 0;
+}
+
+.proj-title {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.proj-stack {
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-bottom: 6px;
+}
+
+.proj-bullets {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  color: var(--body);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.proj-bullets li {
+  margin-bottom: 5px;
+}
+
+.proj-bullets strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ==================== About Copy ==================== */
+.about-copy p {
+  margin: 0 0 12px;
+  color: var(--body);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.about-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==================== CLI & JSON Drawers ==================== */
+.drawer {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.drawer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.drawer-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.terminal-body {
+  padding: 14px;
+  min-height: 220px;
+  max-height: 360px;
+  overflow-y: auto;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--body);
+}
+
+.t-cmd { color: var(--ink); font-weight: 500; }
+.t-strong { color: var(--ink); font-weight: 500; }
+.t-muted { color: var(--muted); }
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.prompt {
+  color: var(--ink);
+}
+
+#terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.json-code {
+  margin: 0;
+  padding: 14px;
+  max-height: 400px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.j-key { color: var(--ink); }
+.j-str { color: #b8b8b0; }
+.j-num { color: var(--ink); }
+
+/* ==================== Footer ==================== */
+.site-footer {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: lowercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.footer-links {
+  display: inline-flex;
+  gap: 14px;
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  padding: 1px 5px;
+}
+
+/* ==================== ⌘K Command Palette ==================== */
+.cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 15vh;
+}
+
+.cmdk-modal {
+  width: min(500px, 92vw);
+  background: #111111;
+  border: 1px solid rgba(234, 234, 230, 0.18);
+  overflow: hidden;
+}
+
+.cmdk-input {
+  width: 100%;
+  padding: 13px 15px;
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.cmdk-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.cmdk-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--body);
+}
+
+.cmdk-item.selected,
+.cmdk-item:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.cmdk-shortcut {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.cmdk-footer {
+  display: flex;
+  gap: 14px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 600px) {
+  .page {
+    padding: 36px 16px 64px;
+  }
+
+  .index-row {
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+  }
+
+  .index-row .row-mid {
+    grid-column: 1 / -1;
+    font-size: 12px;
+  }
+}
+
+/* ==================== Print / Clean White-Paper PDF ==================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 9.5pt;
+    line-height: 1.42;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .page {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .site-title {
+    color: #111111 !important;
+    font-size: 18pt;
+  }
+
+  .clock-digits,
+  .intro-copy strong,
+  .index-row .row-main,
+  .proj-title,
+  .proj-bullets strong {
+    color: #111111 !important;
+  }
+
+  .intro-copy,
+  .about-copy p,
+  .index-row,
+  .index-row .row-mid,
+  .proj-bullets {
+    color: #27272a !important;
+    text-transform: none;
+  }
+
+  .plate,
+  .index-row .row-end,
+  .proj-stack,
+  .clock-city {
+    color: #52525b !important;
+  }
+
+  .block {
+    margin-top: 14px;
+    break-inside: avoid;
+  }
+
+  .exp-details,
+  .exp-details.collapsed {
+    display: block !important;
+    border-left-color: #d4d4d8 !important;
+    padding-bottom: 6px;
+  }
+}

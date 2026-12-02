@@ -1,0 +1,134 @@
+{
+  "name": "Kamol Shermatov",
+  "role": "Backend Software Engineer",
+  "headline": "Backend Software Engineer | C#, .NET 8, ASP.NET Core & Python (FastAPI) | Turning slow, data-heavy workflows into fast, reliable APIs",
+  "location": "Tashkent, Uzbekistan",
+  "timezone": "Asia/Tashkent",
+  "availability": "Open to interesting backend & data-platform roles",
+  "email": "kamolshermatov04@gmail.com",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/kamol-shermatov/",
+    "github": "https://github.com/kamolbekb",
+    "youpro": "https://youpro.uz/"
+  },
+  "about": [
+    "I'm a backend software engineer building microservices, data-heavy platforms, and REST APIs, mainly with .NET (C#, ASP.NET Core) and Python (FastAPI).",
+    "Before moving into engineering, I worked in customer-facing and marketing roles, so I naturally look at backend work from the product side too—figuring out what's actually slowing users down and breaking messy problems into clear, maintainable systems.",
+    "I'm most comfortable owning a service end to end: designing APIs, modeling data, tuning performance, and keeping things reliable in production."
+  ],
+  "highlights": [
+    {
+      "metric": "44×",
+      "label": "Latency reduction",
+      "detail": "Cut rules-engine execution from ~1.4s down to ~30ms by diagnosing and redesigning broken caching logic."
+    },
+    {
+      "metric": "11M+",
+      "label": "Rows streamed",
+      "detail": "Eliminated platform freezes on multi-million-row loads via async background streaming with live progress."
+    },
+    {
+      "metric": "0 → Prod",
+      "label": "Marketplace backend",
+      "detail": "Co-founded youPro and shipped its .NET 8 API, SignalR chat, security audit, Docker/Caddy deploy, and CI/CD."
+    }
+  ],
+  "experience": [
+    {
+      "company": "Datamicron",
+      "url": "https://datamicron.com/",
+      "role": "Software Engineer",
+      "type": "Full-time",
+      "period": "Feb 2025 – Present",
+      "location": "Tashkent, Uzbekistan · On-site",
+      "projects": [
+        {
+          "name": "Business Rules Engine",
+          "stack": ["Python", "FastAPI", "MongoDB", "Redis", "React", "TypeScript"],
+          "summary": "No-code decision-automation platform enabling business analysts to author, test, and execute rule workflows without developer involvement.",
+          "bullets": [
+            "Reduced rule-flow execution latency ~44× (from ~1.4s to ~30ms) by diagnosing and redesigning broken caching logic.",
+            "Eliminated platform freezes during 11M+ row database loads by moving ingestion to asynchronous background streaming with live progress tracking.",
+            "Redesigned the core rule data model from three tiers to two with built-in versioning, standardizing rule creation, reuse, and rollback across the platform.",
+            "Built a visual workflow engine and editor allowing analysts to chain rules, branching, and formulas—and test flows before production release.",
+            "Integrated ML model inference directly into no-code workflows, letting analysts apply predictions without writing code."
+          ]
+        },
+        {
+          "name": "Statistical Data Warehouse Platform",
+          "stack": ["C#", ".NET 8", "ASP.NET Core", "MediatR (CQRS)", "EF Core", "PostgreSQL", "HDFS", "React"],
+          "summary": "Enterprise data warehouse and dataset lifecycle platform for structured and unstructured analytical data.",
+          "bullets": [
+            "Engineered the Dataset Lifecycle Management (SDLM) service end to end—automating dataset registration, status workflows, multi-format previews, supporting-file downloads, and year-based filtering.",
+            "Built a configurable data-loading framework with upload job history, column mapping, transformations, multi-destination routing, and faster HDFS ingestion.",
+            "Architected and launched the Trade service from scratch, delivering its CQRS API layer, analytical report generation, dashboard filters, exports, and notifications.",
+            "Enforced division-based access control (user groups and permissions) and built an in-app notification system with deep linking and deletion handling.",
+            "Automated metadata synchronization for unstructured datasets to keep catalog records consistent across storage layers."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "youPro",
+      "url": "https://youpro.uz/",
+      "role": "Software Engineer & Co-Founder",
+      "type": "Self-employed",
+      "period": "Aug 2025 – Jun 2026",
+      "location": "Tashkent, Uzbekistan · Hybrid",
+      "projects": [
+        {
+          "name": "Task-Marketplace Backend",
+          "stack": ["C#", ".NET 8", "ASP.NET Core", "EF Core", "PostgreSQL", "SignalR", "Docker", "GitHub Actions"],
+          "summary": "Production backend and infrastructure for a two-sided task marketplace.",
+          "bullets": [
+            "Architected and shipped the core marketplace REST API end to end—powering task publishing, applications, executor profiles, saved tasks, and a personalized recommendation feed.",
+            "Implemented multi-provider authentication (OTP, password, Google, and Apple sign-in) and ran a security audit that remediated IDOR, auth-bypass, and rate-limiting gaps alongside hardened security headers.",
+            "Engineered real-time chat with SignalR supporting media attachments between clients and executors.",
+            "Automated production deployment and CI/CD on Hetzner VPS (Docker Compose, Caddy, Cloudflare R2, GitHub Actions) with nightly automated PostgreSQL backups to R2 for disaster recovery."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Datamicron",
+      "url": "https://datamicron.com/",
+      "role": "Software Engineering Intern",
+      "type": "Internship",
+      "period": "Dec 2024 – Jan 2025",
+      "location": "Tashkent, Uzbekistan",
+      "projects": [
+        {
+          "name": "Core .NET Onboarding",
+          "stack": ["C#", ".NET", "ASP.NET Web API", "EF Core", "Blazor", "Git"],
+          "summary": "",
+          "bullets": [
+            "Built backend API endpoints and database integrations with ASP.NET Web API and EF Core, contributing to web features in Blazor.",
+            "Ramped up quickly on production codebases and delivery workflows, earning conversion to a full-time Software Engineer role after two months."
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "PDP Academy",
+      "field": ".NET Backend Development",
+      "period": "2024 – 2025",
+      "description": "Intensive backend engineering program focused on C#, .NET, ASP.NET Core, Entity Framework Core, SQL, PostgreSQL, OOP, and N-tier API architecture."
+    }
+  ],
+  "certifications": [
+    { "name": "Claude Academy: Claude Code in Action", "issuer": "Anthropic", "year": "2026" },
+    { "name": "SQL (Intermediate)", "issuer": "HackerRank", "year": "2025" }
+  ],
+  "skills": {
+    "core": ["C#", ".NET 8", "ASP.NET Core", "Python", "FastAPI", "PostgreSQL", "MongoDB", "Redis", "Docker"],
+    "architecture": ["Microservices", "REST APIs", "CQRS / MediatR", "Entity Framework Core", "SignalR", "Performance Tuning", "Application Security"],
+    "infra": ["GitHub Actions", "CI/CD", "Docker Compose", "Caddy", "Cloudflare R2", "HDFS", "Git", "TypeScript", "React"]
+  },
+  "languages": [
+    { "name": "English", "level": "Professional working" },
+    { "name": "Russian", "level": "Full professional" },
+    { "name": "Uzbek", "level": "Native / bilingual" }
+  ]
+}

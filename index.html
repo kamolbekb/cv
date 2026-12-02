@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamol Shermatov — Backend Software Engineer</title>
+  <meta
+    name="description"
+    content="Backend Software Engineer specializing in .NET 8 (C#, ASP.NET Core) and Python (FastAPI). Turning slow, data-heavy workflows into fast, reliable APIs."
+  />
+  <meta property="og:title" content="Kamol Shermatov — Backend Software Engineer" />
+  <meta
+    property="og:description"
+    content="C#, .NET 8, ASP.NET Core & Python (FastAPI) · 44× latency cut (1.4s → 30ms), 11M+ rows streamed, co-founded youPro."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Full-Viewport Point-Cloud & Systems Telemetry Canvas -->
+  <canvas id="bg-canvas" class="bg-canvas no-print" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header">
+      <a href="#top" id="hero-name" class="site-title display">Kamol Shermatov</a>
+
+      <nav class="site-nav no-print" aria-label="Primary navigation">
+        <a href="#work" class="nav-link" data-i18n="jarocki.navWork">work</a>
+        <a href="#about" class="nav-link" data-i18n="sections.about">about</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <span class="lang-inline" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="en">en</button>
+          <button class="lang-btn" data-lang="ru">ru</button>
+          <button class="lang-btn" data-lang="uz">uz</button>
+        </span>
+        <div class="pdf-menu-wrap">
+          <button id="pdf-menu-btn" class="pdf-btn" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n="ui.downloadPdf">download pdf</span>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="pdf-dropdown" class="pdf-dropdown hidden" role="menu" aria-label="Choose CV PDF language">
+            <a class="pdf-option" role="menuitem" data-pdf-lang="en" href="pdf/Kamol_Shermatov_CV_EN.pdf" download="Kamol_Shermatov_CV_EN.pdf">
+              <span>English</span>
+              <span class="pdf-tag">EN ↓</span>
+            </a>
+            <a class="pdf-option" role="menuitem" data-pdf-lang="ru" href="pdf/Kamol_Shermatov_CV_RU.pdf" download="Kamol_Shermatov_CV_RU.pdf">
+              <span>Русский</span>
+              <span class="pdf-tag">RU ↓</span>
+            </a>
+            <a class="pdf-option" role="menuitem" data-pdf-lang="uz" href="pdf/Kamol_Shermatov_CV_UZ.pdf" download="Kamol_Shermatov_CV_UZ.pdf">
+              <span>O‘zbekcha</span>
+              <span class="pdf-tag">UZ ↓</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==================== INTRO & LIVE CLOCK ==================== -->
+    <section id="top" class="intro">
+      <p id="hero-subtitle" class="intro-copy"></p>
+      <div class="clock-row">
+        <span id="local-time" class="clock-digits display">--:--</span>
+        <span class="clock-city" data-i18n="jarocki.inCity">in tashkent</span>
+      </div>
+    </section>
+
+    <!-- ==================== OPTIONAL CLI / JSON DRAWER ==================== -->
+    <section id="drawer-terminal" class="drawer hidden no-print" aria-label="Interactive Terminal">
+      <div class="drawer-bar">
+        <span>kamol@tashkent:~/cv</span>
+        <button class="faint-btn" data-close-drawer>close ×</button>
+      </div>
+      <div id="terminal-output" class="terminal-body" role="log" aria-live="polite"></div>
+      <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+        <span class="prompt">$</span>
+        <input id="terminal-input" type="text" spellcheck="false" autocomplete="off" />
+      </form>
+    </section>
+
+    <section id="drawer-json" class="drawer hidden no-print" aria-label="Machine-readable JSON CV">
+      <div class="drawer-bar">
+        <span>GET /cv.json — 200 OK</span>
+        <div class="drawer-actions">
+          <button id="copy-curl-btn" class="faint-btn" data-i18n="ui.copyCurl">copy curl</button>
+          <button id="copy-json-btn" class="faint-btn" data-i18n="ui.copyJson">copy json</button>
+          <button class="faint-btn" data-close-drawer>close ×</button>
+        </div>
+      </div>
+      <pre id="json-output" class="json-code"></pre>
+    </section>
+
+    <!-- ==================== 3D ISOMETRIC GITHUB / METRICS PYRAMID ==================== -->
+    <section class="block no-print" id="github">
+      <div class="plate-row">
+        <span class="plate" data-i18n="jarocki.githubLabel">github</span>
+        <a class="faint-link" href="https://github.com/kamolbekb" target="_blank" rel="noopener">kamolbekb ↗</a>
+      </div>
+
+      <div class="iso-wrap">
+        <canvas id="iso-canvas" width="672" height="290" aria-label="3D isometric contribution pyramid"></canvas>
+        <div id="iso-tooltip" class="iso-tooltip hidden"></div>
+      </div>
+
+      <div class="iso-meta">
+        <span id="iso-stat-primary" class="iso-stat">loading contributions...</span>
+        <span id="iso-stat-secondary" class="plate" data-i18n="jarocki.pastYear">past year</span>
+      </div>
+
+      <div class="iso-tabs" role="tablist" aria-label="3D chart metric">
+        <button class="iso-tab active" data-chart="contributions" aria-pressed="true" data-i18n="jarocki.tabContrib">contributions</button>
+        <button class="iso-tab" data-chart="latency" aria-pressed="false" data-i18n="jarocki.tabLatency">latency 44×</button>
+        <button class="iso-tab" data-chart="streaming" aria-pressed="false" data-i18n="jarocki.tabStream">streaming 11M+</button>
+      </div>
+    </section>
+
+    <!-- ==================== SELECTED IMPACT ==================== -->
+    <section class="block" id="impact">
+      <div class="plate-row">
+        <span class="plate" data-i18n="sections.impact">selected impact</span>
+      </div>
+      <div id="impact-list" class="index-list"></div>
+    </section>
+
+    <!-- ==================== WORK EXPERIENCE ==================== -->
+    <section class="block" id="work">
+      <div class="plate-row">
+        <span class="plate" data-i18n="sections.experience">work</span>
+        <span class="plate no-print" data-i18n="jarocki.expandHint">click row to expand</span>
+      </div>
+      <div id="experience-list" class="index-list"></div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="block" id="about">
+      <div class="plate-row">
+        <span class="plate" data-i18n="sections.about">about</span>
+      </div>
+      <div id="about-prose" class="about-copy"></div>
+    </section>
+
+    <!-- ==================== STACK / SKILLS ==================== -->
+    <section class="block" id="stack">
+      <div class="plate-row">
+        <span class="plate" data-i18n="sections.skills">stack</span>
+      </div>
+      <div id="skills-list" class="index-list"></div>
+    </section>
+
+    <!-- ==================== EDUCATION & LANGUAGES ==================== -->
+    <section class="block" id="education">
+      <div class="plate-row">
+        <span class="plate" data-i18n="sections.education">education</span>
+        <span class="plate" data-i18n="sections.languagesCerts">languages &amp; certs</span>
+      </div>
+      <div id="education-list" class="index-list"></div>
+    </section>
+
+    <!-- ==================== ELSEWHERE / CONTACT ==================== -->
+    <section class="block" id="elsewhere">
+      <div class="plate-row">
+        <span class="plate" data-i18n="jarocki.elsewhere">elsewhere</span>
+      </div>
+      <div class="index-list">
+        <button id="copy-email-btn" class="index-row index-row-btn">
+          <span class="row-main">email</span>
+          <span class="row-mid">kamolshermatov04@gmail.com</span>
+          <span id="copy-email-status" class="row-end">copy</span>
+        </button>
+        <a class="index-row" href="https://github.com/kamolbekb" target="_blank" rel="noopener">
+          <span class="row-main">github</span>
+          <span class="row-mid">github.com/kamolbekb</span>
+          <span class="row-end">↗</span>
+        </a>
+        <a class="index-row" href="https://www.linkedin.com/in/kamol-shermatov/" target="_blank" rel="noopener">
+          <span class="row-main">linkedin</span>
+          <span class="row-mid">in/kamol-shermatov</span>
+          <span class="row-end">↗</span>
+        </a>
+        <a class="index-row" href="https://youpro.uz/" target="_blank" rel="noopener">
+          <span class="row-main">youpro</span>
+          <span class="row-mid">youpro.uz</span>
+          <span class="row-end">↗</span>
+        </a>
+        <a class="index-row no-print" href="cv.json" target="_blank" rel="noopener">
+          <span class="row-main">cv.json</span>
+          <span class="row-mid">machine-readable api</span>
+          <span class="row-end">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer no-print">
+      <span id="footer-hint"></span>
+      <span class="footer-links">
+        <button id="toggle-cli" class="faint-btn">cli</button>
+        <button id="toggle-json" class="faint-btn">json</button>
+        <button id="cmdk-trigger" class="faint-btn">⌘k</button>
+      </span>
+    </footer>
+  </main>
+
+  <!-- ==================== ⌘K COMMAND PALETTE ==================== -->
+  <div id="cmdk-backdrop" class="cmdk-backdrop hidden no-print" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmdk-modal">
+      <input id="cmdk-input" class="cmdk-input" type="text" autocomplete="off" />
+      <ul id="cmdk-list" class="cmdk-list"></ul>
+      <div class="cmdk-footer">
+        <span data-i18n="ui.cmdkNav">↑↓ navigate</span>
+        <span data-i18n="ui.cmdkSelect">↵ select</span>
+        <span data-i18n="ui.cmdkClose">esc close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
