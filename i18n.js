@@ -2,522 +2,450 @@ window.CV_I18N = {
   en: {
     htmlLang: "en",
     pageTitle: "Kamol Shermatov — Backend Software Engineer",
+    role: "Backend Software Engineer (.NET, Python)",
+    name: "Kamol Shermatov",
+    tagline:
+      "Backend engineering for data-heavy platforms, decision automation, and production APIs. I own services end to end and make sure they hold up under real load.",
+    nav: {
+      about: "About",
+      impact: "Selected Impact",
+      work: "Work",
+      stack: "Stack",
+      education: "Education",
+      elsewhere: "Elsewhere"
+    },
+    mobileNav: {
+      impact: "Impact",
+      work: "Work",
+      stack: "Stack",
+      contact: "Contact"
+    },
     ui: {
-      modeCv: "CV",
-      modeTerminal: "Terminal",
-      modeJson: "JSON",
-      downloadCv: "Download CV (PDF)",
-      downloadPdf: "download pdf",
-      location: "Tashkent, Uzbekistan",
+      inCity: "in tashkent",
+      pdfCta: "Download PDF →",
+      pdfPickTitle: "Choose CV language",
+      pdfPreview: "Preview",
+      pdfModalTitle: "Resume / CV (PDF)",
+      pdfDownload: "Download ↓",
+      pdfOpen: "Open ↗",
+      expandHint: "click a row to expand",
       copy: "copy",
       copied: "copied ✓",
-      copyJson: "Copy JSON",
-      copyCurl: "Copy curl",
-      copiedShort: "Copied ✓",
-      exitToCv: "exit → cv",
-      cmdkPlaceholder: "Type a command or jump to section...",
-      cmdkNav: "↑↓ navigate",
-      cmdkSelect: "↵ select",
-      cmdkClose: "esc close",
-      termPlaceholder: "type 'help' (or: about, impact, experience, stack, lang ru, pdf)",
-      footerHint: "Press <kbd>⌘K</kbd> to navigate · Try <strong>Terminal</strong> or <strong>JSON</strong> mode above"
+      cmdkPlaceholder: "Jump to section, switch language, or download PDF…",
+      footerHint: "press Ctrl+K",
+      languagesLabel: "Languages",
+      certsLabel: "Certificates"
     },
-    hero: {
-      name: "Kamol Shermatov",
-      subtitleHtml:
-        'building backend systems at <a href="https://datamicron.com/" target="_blank" rel="noopener">datamicron</a> &amp; co-founded <a href="https://youpro.uz/" target="_blank" rel="noopener">youpro</a>.<br />turning slow, data-heavy workflows into millisecond apis with .net &amp; python.'
+    about: {
+      text: "I'm most effective owning a backend service end to end: designing APIs, modeling data, tuning slow queries, and keeping systems stable in production. Working across .NET 8 (C#, ASP.NET Core) and Python (FastAPI), I focus on data-heavy platforms—and my earlier customer-facing background helps me turn messy product bottlenecks into clear, maintainable architecture.",
+      meta: "Tashkent, Uzbekistan (UTC+5) · Open to local Middle/Middle+ & remote backend roles · English, Russian, Uzbek"
     },
-    sections: {
-      impact: "Selected Impact",
-      about: "About",
-      experience: "Work Experience",
-      skills: "Skills",
-      education: "Education",
-      languagesCerts: "Languages & Certs"
-    },
-    benchmark: {
-      title: "BENCHMARK // Business Rules Engine Execution",
-      replay: "replay ↻",
-      before: "Before (broken cache)",
-      after: "After (redesigned)",
-      beforeVal: "1,400 ms",
-      afterVal: "30 ms"
-    },
-    highlights: [
+    impact: [
       {
-        metric: "44×",
-        label: "Latency cut (1.4s → 30ms)",
-        desc: "Diagnosed and redesigned broken caching in a Python/FastAPI/Redis rules engine."
+        metric: "1.4s → 30ms (44×)",
+        desc: "Cut Business Rules Engine execution latency ~44× by diagnosing broken caching logic and redesigning the caching layer.",
+        source: "Datamicron · Business Rules Engine"
       },
       {
-        metric: "11M+",
-        label: "Rows streamed",
-        desc: "Eliminated platform freezes by moving heavy DB loads to async background streaming."
+        metric: "11M+ rows streamed",
+        desc: "Eliminated platform freezes during heavy database imports by moving ingestion to asynchronous background streaming with live progress tracking.",
+        source: "Datamicron · Business Rules Engine"
       },
       {
-        metric: "0 → Prod",
-        label: "youPro marketplace API",
-        desc: "Shipped .NET 8 backend, SignalR chat, IDOR/auth security audit, Docker & CI/CD."
+        metric: "0 → Prod marketplace",
+        desc: "Co-founded youPro and shipped its .NET 8 backend from scratch: REST API, SignalR real-time chat, IDOR/auth security audit, Docker/Caddy deploy, and CI/CD.",
+        source: "youPro · Co-Founder"
       }
     ],
-    about: [
-      "I'm a backend software engineer building microservices, data-heavy platforms, and REST APIs, mainly with .NET (C#, ASP.NET Core) and Python (FastAPI).",
-      "Before moving into engineering, I worked in customer-facing and marketing roles, so I naturally look at backend work from the product side too—figuring out what's actually slowing users down and breaking messy problems into clear, maintainable systems.",
-      "I'm most comfortable owning a service end to end: designing APIs, modeling data, tuning performance, and keeping things reliable in production."
-    ],
-    experience: [
+    work: [
       {
         company: "Datamicron",
-        url: "https://datamicron.com/",
-        badge: "Full-time",
+        location: "Tashkent · On-site",
         role: "Software Engineer",
-        period: "Feb 2025 – Present",
+        badge: "Full-time",
+        period: "Feb 2025 — Present",
+        stack: ["C#", ".NET 8", "ASP.NET Core", "MediatR (CQRS)", "EF Core", "PostgreSQL", "Python", "FastAPI", "MongoDB", "Redis", "HDFS", "React", "TypeScript"],
         projects: [
           {
             name: "Business Rules Engine",
-            stack: "Python · FastAPI · MongoDB · Redis · React · TypeScript",
             bullets: [
-              "Reduced rule-flow execution latency <strong>~44× (from ~1.4s to ~30ms)</strong> by diagnosing and redesigning broken caching logic.",
-              "Eliminated platform freezes during <strong>11M+ row</strong> database loads by moving ingestion to asynchronous background streaming with live progress tracking.",
-              "Redesigned the core rule data model from three tiers to two with built-in versioning, standardizing rule creation, reuse, and rollback across the platform.",
-              "Built a visual workflow engine and editor allowing analysts to chain rules, branching, and formulas—and test flows before production release.",
-              "Integrated ML model inference directly into no-code workflows, letting analysts apply predictions without writing code."
+              { lead: "44× faster execution:", text: "Reduced rule-flow execution latency from ~1.4s to ~30ms by diagnosing and redesigning broken caching logic." },
+              { lead: "11M+ row streaming:", text: "Stopped large database loads from freezing the platform via asynchronous background streaming with live progress." },
+              { lead: "Versioned data model:", text: "Simplified the core rule schema from three tiers to two with built-in versioning for consistent reuse and rollback." },
+              { lead: "No-code workflow & ML:", text: "Built the visual editor for chaining rules, branching, and formulas—and integrated ML model inference directly into analyst workflows." }
             ]
           },
           {
             name: "Statistical Data Warehouse Platform",
-            stack: "C# · .NET 8 · ASP.NET Core · MediatR (CQRS) · EF Core · PostgreSQL · HDFS",
             bullets: [
-              "Engineered the Dataset Lifecycle Management (SDLM) service end to end—automating dataset registration, status workflows, multi-format previews, supporting-file downloads, and year-based filtering.",
-              "Built a configurable data-loading framework with upload job history, column mapping, transformations, multi-destination routing, and faster HDFS ingestion.",
-              "Architected and launched the Trade service from scratch, delivering its CQRS API layer, analytical report generation, dashboard filters, exports, and notifications.",
-              "Enforced division-based access control (user groups and permissions) and built an in-app notification system with deep linking and deletion handling.",
-              "Automated metadata synchronization for unstructured datasets to keep catalog records consistent across storage layers."
+              { lead: "Dataset lifecycle (SDLM):", text: "Engineered dataset registration, status workflows, multi-format previews, supporting-file downloads, and year-based filtering end to end." },
+              { lead: "Data-loading framework:", text: "Built configurable upload jobs with history tracking, column mapping, transformations, multi-destination routing, and faster HDFS ingestion." },
+              { lead: "Trade service from scratch:", text: "Delivered the CQRS/MediatR API layer, analytical reports, dashboard filters, exports, and in-app notifications with deep links." },
+              { lead: "Access control & metadata:", text: "Enforced division-based RBAC (user groups and permissions) and automated metadata sync for unstructured datasets." }
             ]
           }
         ]
       },
       {
         company: "youPro",
-        url: "https://youpro.uz/",
-        badge: "Self-employed",
+        location: "Tashkent · Hybrid",
         role: "Software Engineer & Co-Founder",
-        period: "Aug 2025 – Jun 2026",
+        badge: "Self-employed",
+        period: "Aug 2025 — Jun 2026",
+        stack: ["C#", ".NET 8", "ASP.NET Core", "EF Core", "PostgreSQL", "SignalR", "Docker Compose", "Caddy", "Cloudflare R2", "GitHub Actions"],
         projects: [
           {
             name: "Task-Marketplace Backend",
-            stack: "C# · .NET 8 · ASP.NET Core · EF Core · PostgreSQL · SignalR · Docker · GitHub Actions",
             bullets: [
-              "Architected and shipped the core marketplace REST API end to end—powering task publishing, applications, executor profiles, saved tasks, and a personalized recommendation feed.",
-              "Implemented multi-provider authentication (OTP, password, Google, and Apple sign-in) and ran a security audit that remediated <strong>IDOR, auth-bypass, and rate-limiting</strong> gaps alongside hardened security headers.",
-              "Engineered real-time chat with SignalR supporting media attachments between clients and executors.",
-              "Automated production deployment and CI/CD on Hetzner VPS (Docker Compose, Caddy, Cloudflare R2, GitHub Actions) with nightly automated PostgreSQL backups to R2."
+              { lead: "Core marketplace API:", text: "Architected and shipped task publishing, applications, executor profiles, saved tasks, and a personalized recommendation feed." },
+              { lead: "Auth & security audit:", text: "Built OTP, password, Google, and Apple sign-in—then ran a security audit remediating IDOR, auth-bypass, rate-limiting gaps, and security headers." },
+              { lead: "Real-time SignalR chat:", text: "Implemented live client-executor messaging with media attachment support." },
+              { lead: "Production ops & CI/CD:", text: "Automated Hetzner VPS deployment (Docker Compose, Caddy, Cloudflare R2, GitHub Actions) with nightly PostgreSQL backups to R2." }
             ]
           }
         ]
       },
       {
         company: "Datamicron",
-        url: "https://datamicron.com/",
-        badge: "Internship",
+        location: "Tashkent · On-site",
         role: "Software Engineering Intern",
-        period: "Dec 2024 – Jan 2025",
-        bullets: [
-          "Built backend API endpoints and database integrations with ASP.NET Web API and EF Core, contributing to web features in Blazor.",
-          "Ramped up quickly on production codebases and delivery workflows, earning conversion to a full-time Software Engineer role after two months."
+        badge: "Internship",
+        period: "Dec 2024 — Jan 2025",
+        stack: ["C#", ".NET", "ASP.NET Web API", "EF Core", "Blazor", "Git"],
+        projects: [
+          {
+            name: "Backend Onboarding",
+            bullets: [
+              { lead: "Production API delivery:", text: "Built backend API endpoints and database integrations with ASP.NET Web API and EF Core, contributing to internal Blazor features." },
+              { lead: "2-month conversion:", text: "Ramped up quickly on production codebases and delivery workflows, earning full-time Software Engineer conversion after two months." }
+            ]
+          }
         ]
       }
     ],
-    skillCats: {
-      core: "Core",
-      systems: "Systems",
-      delivery: "Delivery"
-    },
+    stackGroups: [
+      { label: "Backend", items: ["C#", ".NET 8", "ASP.NET Core", "ASP.NET Web API", "Python", "FastAPI", "SignalR"] },
+      { label: "Data & Caching", items: ["PostgreSQL", "SQL", "Entity Framework Core", "MongoDB", "Redis", "HDFS", "Performance Tuning"] },
+      { label: "Architecture", items: ["Microservices", "REST APIs", "CQRS / MediatR", "Clean Architecture", "RBAC & Application Security"] },
+      { label: "DevOps & Tooling", items: ["Docker", "Docker Compose", "GitHub Actions (CI/CD)", "Caddy", "Cloudflare R2", "Git"] },
+      { label: "Frontend", items: ["TypeScript", "React", "Blazor"] }
+    ],
     education: {
       school: "PDP Academy",
-      period: "2024 – 2025",
+      period: "2024 — 2025",
       field: ".NET Backend Development",
-      desc: "Intensive backend engineering program covering C#, .NET, ASP.NET Core, EF Core, SQL, PostgreSQL, OOP, and N-tier API architecture."
+      desc: "Intensive backend engineering program covering C#, .NET, ASP.NET Core, Entity Framework Core, SQL, PostgreSQL, OOP, and N-tier API architecture."
     },
-    languages: [
-      { name: "English", level: "Professional working" },
-      { name: "Russian", level: "Full professional" },
-      { name: "Uzbek", level: "Native / bilingual" }
-    ],
+    languages: ["Uzbek · Native", "Russian · Full professional", "English · Professional working"],
     certs: [
-      { name: "Claude Code in Action", issuer: "Anthropic (2026)" },
-      { name: "SQL (Intermediate)", issuer: "HackerRank (2025)" }
+      "Anthropic — Claude Code in Action (2026)",
+      "HackerRank — SQL Intermediate (2025)"
     ],
-    terminal: {
-      bootTitle: "Kamol Shermatov — Backend Software Engineer (.NET 8 & Python)",
-      bootHint: "Type 'help' to see available commands, 'lang ru|uz|en' to switch language, or 'exit' to return to CV.",
-      notFound: "command not found:",
-      tryHelp: "Type 'help' for options."
-    },
-    jarocki: {
-      inCity: "in tashkent",
-      navWork: "work",
-      navStack: "stack",
-      navTerminal: "cli",
-      navDownload: "download",
-      githubLabel: "github",
-      pastYear: "past year",
-      tabContrib: "contributions",
-      tabLatency: "latency 44×",
-      tabStream: "streaming 11M+",
-      contribUnit: "contributions",
-      latencyCaption: "1,400ms → 30ms · 44× faster rules engine",
-      streamCaption: "11M+ rows · async background streaming · 0 freezes",
-      elsewhere: "elsewhere",
-      expandHint: "click row to expand"
-    }
+    elsewhere: [
+      { label: "Email", value: "kamolshermatov04@gmail.com", action: "copy-email" },
+      { label: "LinkedIn", value: "in/kamol-shermatov", href: "https://www.linkedin.com/in/kamol-shermatov/" },
+      { label: "GitHub", value: "github.com/kamolbekb", href: "https://github.com/kamolbekb" },
+      { label: "youPro", value: "youpro.uz", href: "https://youpro.uz/" }
+    ]
   },
 
   ru: {
     htmlLang: "ru",
-    pageTitle: "Камол Шерматов — Backend-разработчик (.NET 8 и Python)",
+    pageTitle: "Камол Шерматов — Backend-разработчик (.NET, Python)",
+    role: "Backend-разработчик (.NET, Python)",
+    name: "Камол Шерматов",
+    tagline:
+      "Backend для нагруженных платформ данных, автоматизации решений и продакшен-API. Беру сервисы под ключ и отвечаю за их стабильность под реальной нагрузкой.",
+    nav: {
+      about: "О себе",
+      impact: "Результаты",
+      work: "Опыт",
+      stack: "Стек",
+      education: "Образование",
+      elsewhere: "Контакты"
+    },
+    mobileNav: {
+      impact: "Итоги",
+      work: "Опыт",
+      stack: "Стек",
+      contact: "Связь"
+    },
     ui: {
-      modeCv: "Резюме",
-      modeTerminal: "Терминал",
-      modeJson: "JSON",
-      downloadCv: "Скачать резюме (PDF)",
-      downloadPdf: "скачать pdf",
-      location: "Ташкент, Узбекистан",
+      inCity: "в ташкенте",
+      pdfCta: "Скачать PDF →",
+      pdfPickTitle: "Выберите язык резюме",
+      pdfPreview: "Просмотр",
+      pdfModalTitle: "Резюме (PDF)",
+      pdfDownload: "Скачать ↓",
+      pdfOpen: "Открыть ↗",
+      expandHint: "нажмите на строку для деталей",
       copy: "копировать",
       copied: "скопировано ✓",
-      copyJson: "Копировать JSON",
-      copyCurl: "Копировать curl",
-      copiedShort: "Скопировано ✓",
-      exitToCv: "выход → резюме",
-      cmdkPlaceholder: "Введите команду или раздел...",
-      cmdkNav: "↑↓ выбор",
-      cmdkSelect: "↵ открыть",
-      cmdkClose: "esc закрыть",
-      termPlaceholder: "введите 'help' (или: about, impact, experience, stack, lang uz, pdf)",
-      footerHint: "Нажмите <kbd>⌘K</kbd> для навигации · Попробуйте режимы <strong>Терминал</strong> или <strong>JSON</strong> сверху"
+      cmdkPlaceholder: "Перейти к разделу, сменить язык или скачать PDF…",
+      footerHint: "нажмите Ctrl+K",
+      languagesLabel: "Языки",
+      certsLabel: "Сертификаты"
     },
-    hero: {
-      name: "Камол Шерматов",
-      subtitleHtml:
-        'разрабатываю backend-системы в <a href="https://datamicron.com/" target="_blank" rel="noopener">datamicron</a>, сооснователь <a href="https://youpro.uz/" target="_blank" rel="noopener">youpro</a>.<br />превращаю медленные процессы работы с данными в быстрые api на .net и python.'
+    about: {
+      text: "Эффективнее всего работаю, когда отвечаю за сервис целиком: проектирование API, моделирование данных, оптимизация запросов и стабильный продакшен. Пишу на .NET 8 (C#, ASP.NET Core) и Python (FastAPI) для платформ работы с данными — а прошлый опыт общения с клиентами помогает переводить сложные продуктовые узкие места в чистую, поддерживаемую архитектуру.",
+      meta: "Ташкент, Узбекистан (UTC+5) · Открыт к позициям Middle/Middle+ локально и удалённо · Русский, Английский, Узбекский"
     },
-    sections: {
-      impact: "Ключевые результаты",
-      about: "О себе",
-      experience: "Опыт работы",
-      skills: "Навыки",
-      education: "Образование",
-      languagesCerts: "Языки и сертификаты"
-    },
-    benchmark: {
-      title: "БЕНЧМАРК // Выполнение Business Rules Engine",
-      replay: "повторить ↻",
-      before: "До (сломанный кэш)",
-      after: "После (переработан)",
-      beforeVal: "1 400 мс",
-      afterVal: "30 мс"
-    },
-    highlights: [
+    impact: [
       {
-        metric: "44×",
-        label: "Ускорение (1,4 с → 30 мс)",
-        desc: "Нашёл причину и переработал сломанное кэширование в rules-engine на Python/FastAPI/Redis."
+        metric: "1,4 с → 30 мс (44×)",
+        desc: "Сократил время выполнения Business Rules Engine ~в 44 раза, диагностировав ошибки кэширования и перепроектировав слой кэша.",
+        source: "Datamicron · Business Rules Engine"
       },
       {
-        metric: "11M+",
-        label: "Строк в потоке",
-        desc: "Убрал зависания платформы, переведя тяжёлые загрузки БД на асинхронный стриминг в фоне."
+        metric: "11M+ строк в потоке",
+        desc: "Убрал зависания платформы при тяжёлых загрузках БД, переведя импорт на асинхронный стриминг в фоне с отслеживанием прогресса.",
+        source: "Datamicron · Business Rules Engine"
       },
       {
-        metric: "0 → Prod",
-        label: "Бэкенд маркетплейса youPro",
-        desc: "Спроектировал и запустил API на .NET 8, чат на SignalR, аудит безопасности (IDOR/Auth), Docker и CI/CD."
+        metric: "0 → Prod маркетплейс",
+        desc: "Как сооснователь youPro с нуля запустил бэкенд на .NET 8: REST API, чат на SignalR, аудит безопасности (IDOR/Auth), Docker/Caddy и CI/CD.",
+        source: "youPro · Co-Founder"
       }
     ],
-    about: [
-      "Я backend-разработчик: создаю микросервисы, нагруженные платформы для работы с данными и REST API преимущественно на .NET (C#, ASP.NET Core) и Python (FastAPI).",
-      "До перехода в разработку я работал с клиентами и в маркетинге, поэтому смотрю на backend и со стороны продукта — ищу, что реально тормозит пользователей, и превращаю сложные задачи в понятные, поддерживаемые системы.",
-      "Комфортнее всего чувствую себя, когда отвечаю за сервис целиком: от проектирования API и модели данных до оптимизации запросов и стабильной работы в продакшене."
-    ],
-    experience: [
+    work: [
       {
         company: "Datamicron",
-        url: "https://datamicron.com/",
-        badge: "Полная занятость",
+        location: "Ташкент · Офис",
         role: "Software Engineer",
-        period: "Фев 2025 – наст. время",
+        badge: "Полная занятость",
+        period: "Фев 2025 — наст. время",
+        stack: ["C#", ".NET 8", "ASP.NET Core", "MediatR (CQRS)", "EF Core", "PostgreSQL", "Python", "FastAPI", "MongoDB", "Redis", "HDFS", "React", "TypeScript"],
         projects: [
           {
             name: "Business Rules Engine",
-            stack: "Python · FastAPI · MongoDB · Redis · React · TypeScript",
             bullets: [
-              "Сократил время выполнения цепочек правил <strong>~в 44 раза (с ~1,4 с до ~30 мс)</strong>, диагностировав и переработав сломанное кэширование.",
-              "Устранил зависания платформы при загрузке <strong>11M+ строк</strong>, переведя импорт на асинхронную потоковую обработку в фоне с отслеживанием прогресса.",
-              "Перепроектировал основную модель данных с трёх уровней на два со встроенным версионированием — унифицировав создание, переиспользование и откат правил.",
-              "Разработал визуальный движок и редактор процессов, где аналитики собирают правила, ветвления и формулы и тестируют их до релиза.",
-              "Интегрировал инференс ML-моделей прямо в no-code процессы, чтобы аналитики применяли прогнозы без написания кода."
+              { lead: "Ускорение в 44×:", text: "Снизил задержку выполнения цепочек правил с ~1,4 с до ~30 мс, найдя и переработав сломанное кэширование." },
+              { lead: "Стриминг 11M+ строк:", text: "Устранил зависания платформы при больших загрузках, перейдя на фоновую асинхронную потоковую обработку с прогрессом." },
+              { lead: "Версионируемая модель:", text: "Упростил основную схему правил с трёх уровней до двух со встроенным версионированием для единого переиспользования и отката." },
+              { lead: "No-code редактор и ML:", text: "Создал визуальный движок для цепочек правил, ветвлений и формул и интегрировал инференс ML-моделей прямо в процессы аналитиков." }
             ]
           },
           {
             name: "Statistical Data Warehouse Platform",
-            stack: "C# · .NET 8 · ASP.NET Core · MediatR (CQRS) · EF Core · PostgreSQL · HDFS",
             bullets: [
-              "Разработал сервис управления жизненным циклом датасетов (SDLM) под ключ: регистрация, статусы, предпросмотр всех форматов, скачивание файлов и фильтрация по годам.",
-              "Создал настраиваемый фреймворк загрузки данных с историей задач, маппингом колонок, трансформациями, маршрутизацией по разным хранилищам и ускоренной загрузкой в HDFS.",
-              "Спроектировал и запустил с нуля сервис Trade: CQRS/API-слой, генерацию аналитических отчётов, фильтры дашбордов, экспорт и уведомления.",
-              "Реализовал разграничение доступа по подразделениям (группы и права) и систему уведомлений в приложении с deep links и обработкой удаления.",
-              "Автоматизировал синхронизацию метаданных для неструктурированных датасетов, обеспечив согласованность каталога."
+              { lead: "Жизненный цикл датасетов (SDLM):", text: "Разработал сервис регистрации, статусов, предпросмотра всех форматов, скачивания файлов и фильтрации по годам." },
+              { lead: "Фреймворк загрузки данных:", text: "Реализовал настраиваемые джобы с историей, маппингом колонок, трансформациями, маршрутизацией и ускоренной загрузкой в HDFS." },
+              { lead: "Сервис Trade с нуля:", text: "Запустил CQRS/MediatR API-слой, генерацию аналитических отчётов, фильтры дашбордов, экспорт и уведомления с deep links." },
+              { lead: "Доступ и метаданные:", text: "Внедрил разграничение прав по подразделениям (RBAC) и автоматическую синхронизацию метаданных неструктурированных датасетов." }
             ]
           }
         ]
       },
       {
         company: "youPro",
-        url: "https://youpro.uz/",
-        badge: "Сооснователь",
+        location: "Ташкент · Гибрид",
         role: "Software Engineer & Co-Founder",
-        period: "Авг 2025 – Июн 2026",
+        badge: "Сооснователь",
+        period: "Авг 2025 — Июн 2026",
+        stack: ["C#", ".NET 8", "ASP.NET Core", "EF Core", "PostgreSQL", "SignalR", "Docker Compose", "Caddy", "Cloudflare R2", "GitHub Actions"],
         projects: [
           {
             name: "Бэкенд маркетплейса задач",
-            stack: "C# · .NET 8 · ASP.NET Core · EF Core · PostgreSQL · SignalR · Docker · GitHub Actions",
             bullets: [
-              "Спроектировал и вывел в продакшен основной REST API маркетплейса: публикация заданий, отклики, профили исполнителей, сохранённые задачи и персональная лента рекомендаций.",
-              "Реализовал авторизацию (OTP, пароль, Google и Apple Sign-In) и провёл аудит безопасности, закрыв уязвимости <strong>IDOR, обхода авторизации и rate-limiting</strong>, а также настроив security headers.",
-              "Разработал чат в реальном времени на SignalR с поддержкой медиавложений между заказчиками и исполнителями.",
-              "Автоматизировал деплой и CI/CD на Hetzner VPS (Docker Compose, Caddy, Cloudflare R2, GitHub Actions) и ночные резервные копии PostgreSQL в R2."
+              { lead: "Основной REST API:", text: "Спроектировал и запустил публикацию заданий, отклики, профили исполнителей, сохранённые задачи и ленту рекомендаций." },
+              { lead: "Авторизация и аудит безопасности:", text: "Реализовал OTP, пароль, Google и Apple Sign-In, затем провёл аудит и закрыл IDOR, обход авторизации, rate-limiting и security headers." },
+              { lead: "Чат на SignalR:", text: "Разработал обмен сообщениями в реальном времени между заказчиками и исполнителями с поддержкой медиавложений." },
+              { lead: "Продакшен и CI/CD:", text: "Настроил деплой на Hetzner VPS (Docker Compose, Caddy, Cloudflare R2, GitHub Actions) и ночные автобэкапы PostgreSQL в R2." }
             ]
           }
         ]
       },
       {
         company: "Datamicron",
-        url: "https://datamicron.com/",
-        badge: "Стажировка",
+        location: "Ташкент · Офис",
         role: "Software Engineering Intern",
-        period: "Дек 2024 – Янв 2025",
-        bullets: [
-          "Разрабатывал backend API-эндпоинты и интеграции с БД на ASP.NET Web API и EF Core, участвовал в разработке веб-интерфейсов на Blazor.",
-          "Быстро влился в продакшен-кодовую базу и процессы команды, перейдя в штат на позицию Software Engineer спустя два месяца."
+        badge: "Стажировка",
+        period: "Дек 2024 — Янв 2025",
+        stack: ["C#", ".NET", "ASP.NET Web API", "EF Core", "Blazor", "Git"],
+        projects: [
+          {
+            name: "Старт в .NET продакшене",
+            bullets: [
+              { lead: "API и интеграции:", text: "Разрабатывал эндпоинты на ASP.NET Web API и EF Core, участвовал в разработке внутренних веб-фич на Blazor." },
+              { lead: "Переход в штат за 2 месяца:", text: "Быстро освоил продакшен-код и процессы команды, перейдя на полную позицию Software Engineer через два месяца." }
+            ]
+          }
         ]
       }
     ],
-    skillCats: {
-      core: "Основное",
-      systems: "Архитектура",
-      delivery: "Инфра"
-    },
+    stackGroups: [
+      { label: "Backend", items: ["C#", ".NET 8", "ASP.NET Core", "ASP.NET Web API", "Python", "FastAPI", "SignalR"] },
+      { label: "Данные и кэш", items: ["PostgreSQL", "SQL", "Entity Framework Core", "MongoDB", "Redis", "HDFS", "Оптимизация запросов"] },
+      { label: "Архитектура", items: ["Microservices", "REST APIs", "CQRS / MediatR", "Clean Architecture", "RBAC и безопасность"] },
+      { label: "DevOps и инструменты", items: ["Docker", "Docker Compose", "GitHub Actions (CI/CD)", "Caddy", "Cloudflare R2", "Git"] },
+      { label: "Frontend", items: ["TypeScript", "React", "Blazor"] }
+    ],
     education: {
       school: "PDP Academy",
-      period: "2024 – 2025",
+      period: "2024 — 2025",
       field: ".NET Backend-разработка",
-      desc: "Интенсивная программа по backend-разработке: C#, .NET, ASP.NET Core, EF Core, SQL, PostgreSQL, ООП и многоуровневая архитектура API."
+      desc: "Интенсивная программа по backend-разработке: C#, .NET, ASP.NET Core, Entity Framework Core, SQL, PostgreSQL, ООП и многоуровневая архитектура API."
     },
-    languages: [
-      { name: "Английский", level: "Профессиональный рабочий" },
-      { name: "Русский", level: "Свободное владение" },
-      { name: "Узбекский", level: "Родной" }
-    ],
+    languages: ["Узбекский · Родной", "Русский · Свободно", "Английский · Профессиональный рабочий"],
     certs: [
-      { name: "Claude Code in Action", issuer: "Anthropic (2026)" },
-      { name: "SQL (Intermediate)", issuer: "HackerRank (2025)" }
+      "Anthropic — Claude Code in Action (2026)",
+      "HackerRank — SQL Intermediate (2025)"
     ],
-    terminal: {
-      bootTitle: "Камол Шерматов — Backend-разработчик (.NET 8 и Python)",
-      bootHint: "Введите 'help' для списка команд, 'lang en|ru|uz' для смены языка или 'exit' для возврата к резюме.",
-      notFound: "команда не найдена:",
-      tryHelp: "Введите 'help' для списка команд."
-    },
-    jarocki: {
-      inCity: "в ташкенте",
-      navWork: "опыт",
-      navStack: "стек",
-      navTerminal: "cli",
-      navDownload: "скачать",
-      githubLabel: "github",
-      pastYear: "за год",
-      tabContrib: "коммиты",
-      tabLatency: "ускорение 44×",
-      tabStream: "стриминг 11M+",
-      contribUnit: "контрибуций",
-      latencyCaption: "1 400 мс → 30 мс · ускорение rules-engine в 44×",
-      streamCaption: "11M+ строк · асинхронный стриминг · 0 зависаний",
-      elsewhere: "контакты",
-      expandHint: "нажмите для деталей"
-    }
+    elsewhere: [
+      { label: "Email", value: "kamolshermatov04@gmail.com", action: "copy-email" },
+      { label: "LinkedIn", value: "in/kamol-shermatov", href: "https://www.linkedin.com/in/kamol-shermatov/" },
+      { label: "GitHub", value: "github.com/kamolbekb", href: "https://github.com/kamolbekb" },
+      { label: "youPro", value: "youpro.uz", href: "https://youpro.uz/" }
+    ]
   },
 
   uz: {
     htmlLang: "uz",
     pageTitle: "Kamol Shermatov — Backend dasturiy ta'minot muhandisi",
+    role: "Backend muhandisi (.NET, Python)",
+    name: "Kamol Shermatov",
+    tagline:
+      "Katta hajmli ma'lumot platformalari, qarorlarni avtomatlashtirish va production API'lar. Xizmatlarni boshidan oxirigacha yarataman va yuklama ostida barqaror ishlashini ta'minlayman.",
+    nav: {
+      about: "Men haqimda",
+      impact: "Natijalar",
+      work: "Tajriba",
+      stack: "Stek",
+      education: "Ta'lim",
+      elsewhere: "Aloqa"
+    },
+    mobileNav: {
+      impact: "Natija",
+      work: "Tajriba",
+      stack: "Stek",
+      contact: "Aloqa"
+    },
     ui: {
-      modeCv: "Rezyume",
-      modeTerminal: "Terminal",
-      modeJson: "JSON",
-      downloadCv: "Rezyumeni yuklab olish (PDF)",
-      downloadPdf: "pdf yuklash",
-      location: "Toshkent, O‘zbekiston",
+      inCity: "toshkentda",
+      pdfCta: "PDF yuklash →",
+      pdfPickTitle: "Rezyume tilini tanlang",
+      pdfPreview: "Ko‘rish",
+      pdfModalTitle: "Rezyume (PDF)",
+      pdfDownload: "Yuklab olish ↓",
+      pdfOpen: "Ochish ↗",
+      expandHint: "batafsil ko‘rish uchun bosing",
       copy: "nusxa",
       copied: "nusxalandi ✓",
-      copyJson: "JSON nusxalash",
-      copyCurl: "curl nusxalash",
-      copiedShort: "Nusxalandi ✓",
-      exitToCv: "chiqish → rezyume",
-      cmdkPlaceholder: "Buyruq yozing yoki bo‘limga o‘ting...",
-      cmdkNav: "↑↓ tanlash",
-      cmdkSelect: "↵ ochish",
-      cmdkClose: "esc yopish",
-      termPlaceholder: "'help' yozing (yoki: about, impact, experience, stack, lang en, pdf)",
-      footerHint: "Tezkor o‘tish uchun <kbd>⌘K</kbd> bosing · Yuqoridan <strong>Terminal</strong> yoki <strong>JSON</strong> rejimini sinab ko‘ring"
+      cmdkPlaceholder: "Bo‘limga o‘ting, tilni almashtiring yoki PDF yuklang…",
+      footerHint: "Ctrl+K bosing",
+      languagesLabel: "Tillar",
+      certsLabel: "Sertifikatlar"
     },
-    hero: {
-      name: "Kamol Shermatov",
-      subtitleHtml:
-        '<a href="https://datamicron.com/" target="_blank" rel="noopener">datamicron</a> kompaniyasida backend tizimlar quraman va <a href="https://youpro.uz/" target="_blank" rel="noopener">youpro</a> hammuassisiman.<br />.net va python yordamida sekin ma\'lumot jarayonlarini tezkor api\'larga aylantiraman.'
+    about: {
+      text: "Backend xizmatini boshidan oxirigacha o‘z zimmamga olganimda eng yuqori natija beraman: API dizayni, ma'lumotlar modeli, sekin so‘rovlarni tezlashtirish va production barqarorligi. .NET 8 (C#, ASP.NET Core) va Python (FastAPI) asosida katta ma'lumot platformalarini quraman — mijozlar bilan ishlash tajribam murakkab mahsulot muammolarini toza arxitekturaga aylantirishga yordam beradi.",
+      meta: "Toshkent, O‘zbekiston (UTC+5) · Mahalliy Middle/Middle+ va masofaviy backend lavozimlari · O‘zbek, Rus, Ingliz"
     },
-    sections: {
-      impact: "Asosiy natijalar",
-      about: "Men haqimda",
-      experience: "Ish tajribasi",
-      skills: "Ko‘nikmalar",
-      education: "Ta'lim",
-      languagesCerts: "Tillar va sertifikatlar"
-    },
-    benchmark: {
-      title: "BENCHMARK // Business Rules Engine bajarilish vaqti",
-      replay: "qayta ↻",
-      before: "Oldin (noto‘g‘ri kesh)",
-      after: "Keyin (qayta qurilgan)",
-      beforeVal: "1 400 ms",
-      afterVal: "30 ms"
-    },
-    highlights: [
+    impact: [
       {
-        metric: "44×",
-        label: "Tezlashtirish (1,4 s → 30 ms)",
-        desc: "Python/FastAPI/Redis qoidalar dvigatelida noto‘g‘ri keshlashni aniqlab, qayta loyihaladim."
+        metric: "1,4 s → 30 ms (44×)",
+        desc: "Business Rules Engine bajarilish vaqtini noto‘g‘ri keshlashni aniqlab qayta loyihalash orqali ~44 baravar qisqartirdim.",
+        source: "Datamicron · Business Rules Engine"
       },
       {
-        metric: "11M+",
-        label: "Oqimli yuklangan qatorlar",
-        desc: "Katta hajmli yuklashlarni fonda asinxron oqimga o‘tkazib, platforma qotishini bartaraf etdim."
+        metric: "11M+ oqimli qatorlar",
+        desc: "Katta hajmli yuklashlarni jonli jarayon kuzatuvli asinxron fonda oqimga (streaming) o‘tkazib, platforma qotishini bartaraf etdim.",
+        source: "Datamicron · Business Rules Engine"
       },
       {
-        metric: "0 → Prod",
-        label: "youPro marketpleys API",
-        desc: ".NET 8 backend, SignalR chat, IDOR/auth xavfsizlik auditi, Docker va CI/CD'ni noldan ishga tushirdim."
+        metric: "0 → Prod marketpleys",
+        desc: "youPro hammuassisi sifatida .NET 8 backendni noldan ishga tushirdim: REST API, SignalR chat, IDOR/auth xavfsizlik auditi, Docker/Caddy va CI/CD.",
+        source: "youPro · Hammuassis"
       }
     ],
-    about: [
-      "Men asosan .NET (C#, ASP.NET Core) va Python (FastAPI) texnologiyalarida mikroservislar, katta ma'lumot platformalari hamda REST API'lar yaratuvchi backend dasturchiman.",
-      "Dasturlashga o‘tishdan oldin mijozlar bilan ishlash va marketing sohasida tajriba orttirganman — shu sababli backend yechimlarga mahsulot nuqtai nazaridan ham qarayman va foydalanuvchini sekinlashtirayotgan muammolarni aniq, barqaror arxitekturaga aylantiraman.",
-      "Xizmatni boshidan oxirigacha o‘z zimmamga olishda eng samaraliman: API dizayni, ma'lumotlar modeli, unumdorlikni oshirish va production'da barqaror ishlashini ta'minlash."
-    ],
-    experience: [
+    work: [
       {
         company: "Datamicron",
-        url: "https://datamicron.com/",
-        badge: "To‘liq stavka",
+        location: "Toshkent · Ofis",
         role: "Software Engineer",
-        period: "Fev 2025 – Hozirgacha",
+        badge: "To‘liq stavka",
+        period: "Fev 2025 — Hozirgacha",
+        stack: ["C#", ".NET 8", "ASP.NET Core", "MediatR (CQRS)", "EF Core", "PostgreSQL", "Python", "FastAPI", "MongoDB", "Redis", "HDFS", "React", "TypeScript"],
         projects: [
           {
             name: "Business Rules Engine",
-            stack: "Python · FastAPI · MongoDB · Redis · React · TypeScript",
             bullets: [
-              "Noto‘g‘ri ishlagan keshlash mantiqini aniqlab qayta loyihalash orqali qoidalar bajarilish vaqtini <strong>~44 baravar (1,4 s dan 30 ms gacha)</strong> qisqartirdim.",
-              "<strong>11M+ qatorli</strong> ma'lumotlar bazasini yuklashni real vaqtda jarayon ko‘rsatkichli fonda oqimli (streaming) yuklashga o‘tkazib, platforma qotishini bartaraf etdim.",
-              "Asosiy qoidalar ma'lumot modelini uch darajadan versiyalanadigan ikki darajali arxitekturaga qayta loyihalab, qoidalarni yaratish va qayta ishlatishni standartlashtirdim.",
-              "Analitiklar dasturchilarsiz qoidalar, shartlar va formulalarni bog‘lab, relizdan oldin sinab ko‘ra oladigan vizual workflow dvigateli va muharririni yaratdim.",
-              "No-code jarayonlarga ML modellarini integratsiya qilib, analitiklarga kod yozmasdan bashoratlardan foydalanish imkonini berdim."
+              { lead: "44× tezroq ishlash:", text: "Noto‘g‘ri keshlash mantiqini qayta loyihalab, qoidalar bajarilish vaqtini ~1,4 s dan ~30 ms gacha qisqartirdim." },
+              { lead: "11M+ qator oqimi:", text: "Katta ma'lumot yuklashlarini asinxron fonda oqimli (streaming) usulga o‘tkazib, platforma qotishini to‘xtatdim." },
+              { lead: "Versiyalanadigan model:", text: "Asosiy qoidalar sxemasini uch darajadan versiyalanadigan ikki darajali modelga o‘tkazib, qayta ishlatishni standartlashtirdim." },
+              { lead: "No-code muharrir va ML:", text: "Analitiklar qoidalar va formulalarni bog‘lab sinab ko‘rishi uchun vizual workflow dvigatelini yaratdim va ML bashoratlarini integratsiya qildim." }
             ]
           },
           {
             name: "Statistical Data Warehouse Platform",
-            stack: "C# · .NET 8 · ASP.NET Core · MediatR (CQRS) · EF Core · PostgreSQL · HDFS",
             bullets: [
-              "Dataset Lifecycle Management (SDLM) xizmatini to‘liq ishlab chiqdim: ro‘yxatga olish, holatlar boshqaruvi, barcha formatlarni ko‘rish, fayllarni yuklab olish va yil bo‘yicha filtrlash.",
-              "Yuklash tarixi, ustunlarni moslashtirish, transformatsiyalar, turli manzillarga yo‘naltirish va tezlashtirilgan HDFS yuklashga ega moslashuvchan data-loading freymvorkini yaratdim.",
-              "Trade xizmatini noldan arxitektura qilib ishga tushirdim: CQRS API qatlami, analitik hisobotlar, dashboard filtrlari, eksport va bildirishnomalar.",
-              "Bo‘limlar asosida kirish nazorati (guruhlar va ruxsatlar) hamda deep link va o‘chirishni qo‘llab-quvvatlovchi ichki bildirishnoma tizimini joriy etdim.",
-              "Tuzilmagan (unstructured) datasetlar uchun metama'lumotlar sinxronizatsiyasini avtomatlashtirdim."
+              { lead: "Dataset hayot sikli (SDLM):", text: "Ro‘yxatga olish, holatlar boshqaruvi, barcha formatlarni ko‘rish, fayllarni yuklab olish va yil bo‘yicha filtrlashni to‘liq yaratdim." },
+              { lead: "Ma'lumot yuklash freymvorki:", text: "Yuklash tarixi, ustunlarni moslashtirish, transformatsiyalar, turli manzillarga yo‘naltirish va tezlashtirilgan HDFS yuklashni qurdim." },
+              { lead: "Trade xizmati noldan:", text: "CQRS/MediatR API qatlami, analitik hisobotlar, dashboard filtrlari, eksport va deep link'li bildirishnomalarni ishga tushirdim." },
+              { lead: "Kirish nazorati va metama'lumotlar:", text: "Bo‘limlar bo‘yicha RBAC ruxsatlarini joriy etdim va tuzilmagan datasetlar metama'lumotlarini avtomatik sinxronladim." }
             ]
           }
         ]
       },
       {
         company: "youPro",
-        url: "https://youpro.uz/",
-        badge: "Hammuassis",
+        location: "Toshkent · Gibrid",
         role: "Software Engineer & Co-Founder",
-        period: "Avg 2025 – Iyn 2026",
+        badge: "Hammuassis",
+        period: "Avg 2025 — Iyn 2026",
+        stack: ["C#", ".NET 8", "ASP.NET Core", "EF Core", "PostgreSQL", "SignalR", "Docker Compose", "Caddy", "Cloudflare R2", "GitHub Actions"],
         projects: [
           {
             name: "Vazifalar marketpleysi backendi",
-            stack: "C# · .NET 8 · ASP.NET Core · EF Core · PostgreSQL · SignalR · Docker · GitHub Actions",
             bullets: [
-              "Marketpleysning asosiy REST API tizimini noldan yaratdim: vazifalar joylash, arizalar, ijrochi profillari, saqlangan vazifalar va shaxsiylashtirilgan tavsiyalar lentasi.",
-              "Ko‘p usulli autentifikatsiya (OTP, parol, Google va Apple Sign-In) yaratdim hamda xavfsizlik auditi o‘tkazib <strong>IDOR, autentifikatsiyani chetlab o‘tish va rate-limiting</strong> zaifliklarini bartaraf etdim.",
-              "Mijoz va ijrochilar o‘rtasida media fayllarni qo‘llab-quvvatlovchi SignalR real-vaqt chatini ishlab chiqdim.",
-              "Hetzner VPS'da Docker Compose, Caddy, Cloudflare R2 va GitHub Actions orqali production CI/CD hamda PostgreSQL'ning tungi avtomatik zaxira nusxalarini sozladim."
+              { lead: "Asosiy REST API:", text: "Vazifalar joylash, arizalar, ijrochi profillari, saqlangan vazifalar va shaxsiylashtirilgan tavsiyalar lentasini yaratdim." },
+              { lead: "Autentifikatsiya va xavfsizlik auditi:", text: "OTP, parol, Google va Apple Sign-In yaratdim, so‘ng audit o‘tkazib IDOR, auth-bypass, rate-limiting va security header'larni tuzatdim." },
+              { lead: "SignalR real-vaqt chati:", text: "Mijoz va ijrochilar o‘rtasida media fayllarni qo‘llab-quvvatlovchi jonli chatni ishlab chiqdim." },
+              { lead: "Production va CI/CD:", text: "Hetzner VPS'da Docker Compose, Caddy, Cloudflare R2 va GitHub Actions hamda tungi PostgreSQL zaxira nusxalarini avtomatlashtirdim." }
             ]
           }
         ]
       },
       {
         company: "Datamicron",
-        url: "https://datamicron.com/",
-        badge: "Amaliyot",
+        location: "Toshkent · Ofis",
         role: "Software Engineering Intern",
-        period: "Dek 2024 – Yan 2025",
-        bullets: [
-          "ASP.NET Web API va EF Core yordamida backend API endpointlari hamda ma'lumotlar bazasi integratsiyalarini ishlab chiqdim, Blazor funksiyalariga hissa qo‘shdim.",
-          "Production kod bazasi va jamoaviy jarayonlarga tez moslashib, ikki oy ichida to‘liq stavkali Software Engineer lavozimiga o‘tdim."
+        badge: "Amaliyot",
+        period: "Dek 2024 — Yan 2025",
+        stack: ["C#", ".NET", "ASP.NET Web API", "EF Core", "Blazor", "Git"],
+        projects: [
+          {
+            name: ".NET amaliyot",
+            bullets: [
+              { lead: "Backend API endpointlari:", text: "ASP.NET Web API va EF Core bilan endpointlar hamda ma'lumotlar bazasi integratsiyalarini yaratdim, Blazor qismlariga hissa qo‘shdim." },
+              { lead: "2 oyda to‘liq shtatga o‘tish:", text: "Production kod bazasi va jamoaviy jarayonlarga tez moslashib, ikki oy ichida to‘liq stavkali Software Engineer bo‘ldim." }
+            ]
+          }
         ]
       }
     ],
-    skillCats: {
-      core: "Asosiy",
-      systems: "Arxitektura",
-      delivery: "Infratuzilma"
-    },
+    stackGroups: [
+      { label: "Backend", items: ["C#", ".NET 8", "ASP.NET Core", "ASP.NET Web API", "Python", "FastAPI", "SignalR"] },
+      { label: "Ma'lumot va kesh", items: ["PostgreSQL", "SQL", "Entity Framework Core", "MongoDB", "Redis", "HDFS", "Performance Tuning"] },
+      { label: "Arxitektura", items: ["Microservices", "REST APIs", "CQRS / MediatR", "Clean Architecture", "RBAC va xavfsizlik"] },
+      { label: "DevOps va vositalar", items: ["Docker", "Docker Compose", "GitHub Actions (CI/CD)", "Caddy", "Cloudflare R2", "Git"] },
+      { label: "Frontend", items: ["TypeScript", "React", "Blazor"] }
+    ],
     education: {
       school: "PDP Academy",
-      period: "2024 – 2025",
+      period: "2024 — 2025",
       field: ".NET Backend dasturlash",
-      desc: "C#, .NET, ASP.NET Core, EF Core, SQL, PostgreSQL, OOP va N-tier API arxitekturasiga yo‘naltirilgan intensiv backend dasturi."
+      desc: "C#, .NET, ASP.NET Core, Entity Framework Core, SQL, PostgreSQL, OOP va N-tier API arxitekturasiga yo‘naltirilgan intensiv dastur."
     },
-    languages: [
-      { name: "Ingliz tili", level: "Professional ish darajasi" },
-      { name: "Rus tili", level: "Erkin professional" },
-      { name: "O‘zbek tili", level: "Ona tili" }
-    ],
+    languages: ["O‘zbek · Ona tili", "Rus · Erkin professional", "Ingliz · Professional ish darajasi"],
     certs: [
-      { name: "Claude Code in Action", issuer: "Anthropic (2026)" },
-      { name: "SQL (Intermediate)", issuer: "HackerRank (2025)" }
+      "Anthropic — Claude Code in Action (2026)",
+      "HackerRank — SQL Intermediate (2025)"
     ],
-    terminal: {
-      bootTitle: "Kamol Shermatov — Backend dasturiy ta'minot muhandisi (.NET 8 va Python)",
-      bootHint: "Buyruqlar uchun 'help', tilni o‘zgartirish uchun 'lang en|ru|uz', rezyumega qaytish uchun 'exit' yozing.",
-      notFound: "buyruq topilmadi:",
-      tryHelp: "Mavjud buyruqlar uchun 'help' yozing."
-    },
-    jarocki: {
-      inCity: "toshkentda",
-      navWork: "tajriba",
-      navStack: "stek",
-      navTerminal: "cli",
-      navDownload: "yuklash",
-      githubLabel: "github",
-      pastYear: "so‘nggi yil",
-      tabContrib: "hissalar",
-      tabLatency: "tezlik 44×",
-      tabStream: "oqim 11M+",
-      contribUnit: "hissa",
-      latencyCaption: "1 400 ms → 30 ms · 44× tezroq rules-engine",
-      streamCaption: "11M+ qator · fonda asinxron oqim · 0 qotish",
-      elsewhere: "havolalar",
-      expandHint: "batafsil uchun bosing"
-    }
+    elsewhere: [
+      { label: "Email", value: "kamolshermatov04@gmail.com", action: "copy-email" },
+      { label: "LinkedIn", value: "in/kamol-shermatov", href: "https://www.linkedin.com/in/kamol-shermatov/" },
+      { label: "GitHub", value: "github.com/kamolbekb", href: "https://github.com/kamolbekb" },
+      { label: "youPro", value: "youpro.uz", href: "https://youpro.uz/" }
+    ]
   }
 };
