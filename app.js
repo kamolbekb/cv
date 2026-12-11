@@ -404,6 +404,7 @@
       { label: "Язык: Русский", tag: "RU", run: () => renderLocale("ru", { persist: true }) },
       { label: "Til: O‘zbekcha", tag: "UZ", run: () => renderLocale("uz", { persist: true }) },
       { label: "Toggle Light / Dark Theme", tag: "◐", run: () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark") },
+      { label: "Telegram (@Pro_Kopfkino) ↗", tag: "Link", run: () => window.open("https://t.me/Pro_Kopfkino", "_blank", "noopener") },
       { label: `Copy Email (${EMAIL})`, tag: "Mail", run: copyEmail },
       { label: "LinkedIn ↗", tag: "Link", run: () => window.open("https://www.linkedin.com/in/kamol-shermatov/", "_blank", "noopener") },
       { label: "GitHub ↗", tag: "Link", run: () => window.open("https://github.com/kamolbekb", "_blank", "noopener") }

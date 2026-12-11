@@ -142,6 +142,7 @@ window.CV_I18N = {
       "HackerRank — SQL Intermediate (2025)"
     ],
     elsewhere: [
+      { label: "Telegram", value: "@Pro_Kopfkino", href: "https://t.me/Pro_Kopfkino" },
       { label: "Email", value: "kamolshermatov04@gmail.com", action: "copy-email" },
       { label: "LinkedIn", value: "in/kamol-shermatov", href: "https://www.linkedin.com/in/kamol-shermatov/" },
       { label: "GitHub", value: "github.com/kamolbekb", href: "https://github.com/kamolbekb" },
@@ -292,6 +293,7 @@ window.CV_I18N = {
       "HackerRank — SQL Intermediate (2025)"
     ],
     elsewhere: [
+      { label: "Telegram", value: "@Pro_Kopfkino", href: "https://t.me/Pro_Kopfkino" },
       { label: "Email", value: "kamolshermatov04@gmail.com", action: "copy-email" },
       { label: "LinkedIn", value: "in/kamol-shermatov", href: "https://www.linkedin.com/in/kamol-shermatov/" },
       { label: "GitHub", value: "github.com/kamolbekb", href: "https://github.com/kamolbekb" },
@@ -442,6 +444,7 @@ window.CV_I18N = {
       "HackerRank — SQL Intermediate (2025)"
     ],
     elsewhere: [
+      { label: "Telegram", value: "@Pro_Kopfkino", href: "https://t.me/Pro_Kopfkino" },
       { label: "Email", value: "kamolshermatov04@gmail.com", action: "copy-email" },
       { label: "LinkedIn", value: "in/kamol-shermatov", href: "https://www.linkedin.com/in/kamol-shermatov/" },
       { label: "GitHub", value: "github.com/kamolbekb", href: "https://github.com/kamolbekb" },
